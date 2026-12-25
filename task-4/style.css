@@ -1,0 +1,146 @@
+:root {
+  --bg: #0f172a;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --border: #94a3b8;
+  --surface-soft: #f1f5f9;
+  --error: #b91c1c;
+}
+
+html {
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-block-size: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: var(--text);
+}
+
+.calculator-card {
+  width: min(100%, 460px);
+  background-color: var(--card);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 20px 40px rgb(2 6 23 / 0.35);
+}
+
+h1 {
+  margin: 0 0 0.35rem;
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.subtitle {
+  margin: 0 0 1.5rem;
+  color: var(--muted);
+}
+
+.inputs-grid {
+  display: grid;
+  gap: 1rem;
+  margin-block-end: 1.25rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+label {
+  font-weight: 600;
+}
+
+input[type="number"] {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-block-size: 48px;
+  padding: 0.625rem 0.75rem;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.operations {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  margin-block-end: 0.75rem;
+}
+
+button {
+  font: inherit;
+  font-weight: 600;
+  min-block-size: 48px;
+  border-radius: 8px;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.op-btn {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+.op-btn:hover {
+  background-color: var(--accent-hover);
+}
+
+.op-btn:active {
+  transform: scale(0.98);
+}
+
+.clear-btn {
+  width: 100%;
+  background-color: var(--surface-soft);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.clear-btn:hover {
+  background-color: #e2e8f0;
+}
+
+:is(input, button):focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+.result-panel {
+  margin-block-start: 1.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: 10px;
+  background-color: var(--surface-soft);
+  border: 1px solid #cbd5e1;
+}
+
+.result-panel h2 {
+  margin: 0 0 0.25rem;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.result-value {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.result-value.is-error {
+  color: var(--error);
+}

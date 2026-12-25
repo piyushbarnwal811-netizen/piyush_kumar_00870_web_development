@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Piyush Kumar Barnwal | Personal Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="#home" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="#home" class="brand">Piyush<span class="brand-dot">.</span></a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Me</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero-section" tabindex="-1">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Web Development Student</p>
+          <h1>Hi, I'm Piyush Kumar Barnwal</h1>
+          <p class="lead">
+            I design and build clean, responsive, and accessible web pages using semantic
+            HTML, modern CSS, and interactive JavaScript.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">Explore Projects</a>
+            <button type="button" id="greeting-btn" class="btn btn-secondary" aria-expanded="false" aria-controls="greeting-box">
+              Show Welcome Message
+            </button>
+          </div>
+          <p id="greeting-box" class="greeting-message" role="status" aria-live="polite" hidden></p>
+        </div>
+
+        <div class="hero-media">
+          <img
+            src="profile-photo.svg"
+            alt="Portrait avatar of Piyush Kumar Barnwal"
+            width="240"
+            height="240"
+            fetchpriority="high"
+          >
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section" aria-labelledby="about-heading">
+      <div class="container">
+        <h2 id="about-heading">About Me</h2>
+        <div class="card">
+          <p>
+            I am an enthusiastic computer science and web development learner focused on
+            turning ideas into fast, user-friendly interfaces. I enjoy practicing front-end
+            fundamentals, writing clean code in VS Code, and sharing my work on GitHub.
+          </p>
+          <p>
+            Outside coding, I love exploring new developer tools, reading tech articles,
+            and collaborating with classmates on mini-projects.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="section section-alt" aria-labelledby="education-heading">
+      <div class="container">
+        <h2 id="education-heading">Education</h2>
+        <div class="timeline-grid">
+          <article class="card">
+            <p class="meta">2024 &ndash; Present</p>
+            <h3>Undergraduate Degree in Computer Science / Applications</h3>
+            <p>Horizon Institute of Technology &bull; Coursework in Web Development, DBMS, and Data Structures.</p>
+          </article>
+          <article class="card">
+            <p class="meta">2022 &ndash; 2024</p>
+            <h3>Higher Secondary Education (Class XII)</h3>
+            <p>Science &amp; Mathematics Stream &bull; Built foundational problem-solving and programming skills.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section" aria-labelledby="skills-heading">
+      <div class="container">
+        <h2 id="skills-heading">Skills</h2>
+        <ul class="skills-grid">
+          <li class="skill-pill">HTML5 &amp; Semantic Markup</li>
+          <li class="skill-pill">CSS3, Flexbox &amp; Grid</li>
+          <li class="skill-pill">JavaScript (ES6+ &amp; DOM)</li>
+          <li class="skill-pill">Accessible Web Forms</li>
+          <li class="skill-pill">Responsive Design</li>
+          <li class="skill-pill">Git &amp; GitHub</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="projects" class="section section-alt" aria-labelledby="projects-heading">
+      <div class="container">
+        <h2 id="projects-heading">Projects</h2>
+        <div class="projects-grid">
+          <article class="card project-card">
+            <h3>My Introduction Page</h3>
+            <p>A semantic HTML introduction page featuring bio, photo, education lists, and profile links.</p>
+            <a href="../task-1/index.html" class="project-link">View Project</a>
+          </article>
+          <article class="card project-card">
+            <h3>Student Registration Form</h3>
+            <p>An accessible multi-control registration form with validation and a dynamic student table.</p>
+            <a href="../task-2/registration.html" class="project-link">View Project</a>
+          </article>
+          <article class="card project-card">
+            <h3>College Webpage</h3>
+            <p>A styled academic homepage with navigation hover effects, course cards, and mixed typography.</p>
+            <a href="../task-3/index.html" class="project-link">View Project</a>
+          </article>
+          <article class="card project-card">
+            <h3>JavaScript Calculator</h3>
+            <p>An interactive two-number arithmetic calculator supporting addition, subtraction, multiplication, and division.</p>
+            <a href="../task-4/index.html" class="project-link">View Project</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section" aria-labelledby="contact-heading">
+      <div class="container contact-grid">
+        <div>
+          <h2 id="contact-heading">Contact</h2>
+          <p class="contact-intro">
+            Have a question or want to connect on a web project? Reach out directly or send a quick note.
+          </p>
+          <ul class="contact-details">
+            <li><strong>Email:</strong> <a href="mailto:piyushbarnwal811@gmail.com">piyushbarnwal811@gmail.com</a></li>
+            <li><strong>GitHub:</strong> <a href="https://github.com/piyushbarnwal811-netizen" target="_blank" rel="noopener noreferrer">piyushbarnwal811-netizen</a></li>
+          </ul>
+        </div>
+
+        <form id="contact-form" class="card contact-form" aria-labelledby="contact-heading">
+          <div class="field">
+            <label for="visitor-name">Your Name</label>
+            <input type="text" id="visitor-name" name="visitor_name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="visitor-email">Your Email</label>
+            <input type="email" id="visitor-email" name="visitor_email" autocomplete="email" autocorrect="off" autocapitalize="none" required>
+          </div>
+          <div class="field">
+            <label for="visitor-message">Message</label>
+            <textarea id="visitor-message" name="visitor_message" rows="3" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+          <p id="contact-status" class="contact-status" role="status" aria-live="polite" hidden></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Piyush Kumar Barnwal &bull; Web Development Practical Portfolio</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Portrait avatar of Piyush Kumar Barnwal">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a8a" />
+      <stop offset="100%" stop-color="#0ea5e9" />
+    </linearGradient>
+    <linearGradient id="shirtGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+  </defs>
+  <rect width="240" height="240" rx="28" fill="url(#bgGrad)" />
+  <circle cx="195" cy="45" r="24" fill="#ffffff" fill-opacity="0.12" />
+  <circle cx="42" cy="195" r="30" fill="#ffffff" fill-opacity="0.08" />
+  <!-- Shoulders / Shirt -->
+  <path d="M44 240 C44 185, 80 164, 120 164 C160 164, 196 185, 196 240 Z" fill="url(#shirtGrad)" />
+  <path d="M100 164 L120 192 L140 164" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Neck -->
+  <rect x="104" y="138" width="32" height="34" rx="12" fill="#eab38f" />
+  <!-- Face -->
+  <circle cx="120" cy="104" r="44" fill="#f3c19d" />
+  <!-- Hair -->
+  <path d="M76 98 C76 62, 102 48, 122 48 C148 48, 166 64, 165 98 C158 78, 144 72, 120 72 C96 72, 83 80, 76 98 Z" fill="#1e293b" />
+  <!-- Eyes -->
+  <circle cx="104" cy="104" r="4" fill="#1e293b" />
+  <circle cx="136" cy="104" r="4" fill="#1e293b" />
+  <!-- Smile -->
+  <path d="M106 121 Q120 132 134 121" fill="none" stroke="#9a4b2b" stroke-width="3.5" stroke-linecap="round" />
+  <!-- Initials badge -->
+  <rect x="166" y="182" width="54" height="32" rx="10" fill="#ffffff" fill-opacity="0.92" />
+  <text x="193" y="203" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1e3a8a">PKB</text>
+</svg>

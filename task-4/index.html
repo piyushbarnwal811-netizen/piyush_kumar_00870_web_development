@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Calculator | Task 4</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="calculator-card" aria-labelledby="calc-heading">
+    <header>
+      <h1 id="calc-heading">Simple Calculator</h1>
+      <p class="subtitle">Enter two numbers and choose an arithmetic operation.</p>
+    </header>
+
+    <form id="calculator-form" novalidate>
+      <div class="inputs-grid">
+        <div class="field">
+          <label for="num1">First Number</label>
+          <input
+            type="number"
+            id="num1"
+            name="num1"
+            step="any"
+            inputmode="decimal"
+            placeholder="e.g., 24"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="num2">Second Number</label>
+          <input
+            type="number"
+            id="num2"
+            name="num2"
+            step="any"
+            inputmode="decimal"
+            placeholder="e.g., 6"
+            required
+          >
+        </div>
+      </div>
+
+      <div class="operations" role="group" aria-label="Arithmetic operations">
+        <button type="button" class="op-btn" data-op="add">+ Add</button>
+        <button type="button" class="op-btn" data-op="subtract">&minus; Subtract</button>
+        <button type="button" class="op-btn" data-op="multiply">&times; Multiply</button>
+        <button type="button" class="op-btn" data-op="divide">&divide; Divide</button>
+      </div>
+
+      <button type="button" id="clear-btn" class="clear-btn">Clear</button>
+    </form>
+
+    <section class="result-panel" aria-labelledby="result-label">
+      <h2 id="result-label">Result</h2>
+      <p id="result-output" class="result-value" role="status" aria-live="polite">
+        Enter two numbers and select an operation.
+      </p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

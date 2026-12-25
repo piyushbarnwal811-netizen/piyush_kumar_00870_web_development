@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration Form | Task 2</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0f766e;
+      --accent-hover: #115e59;
+      --border: #64748b;
+      --border-soft: #cbd5e1;
+      --error: #b91c1c;
+      --success-bg: #ecfdf5;
+      --success-border: #059669;
+    }
+
+    html {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      color: var(--text);
+      background-color: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      padding: 2rem 1rem;
+    }
+
+    main {
+      max-width: 760px;
+      margin-inline: auto;
+      display: grid;
+      gap: 2rem;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 1.75rem;
+    }
+
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: 1.75rem;
+      line-height: 1.25;
+    }
+
+    h2 {
+      margin: 0 0 1rem;
+      font-size: 1.35rem;
+      color: var(--accent);
+    }
+
+    .subtitle {
+      margin: 0 0 1.5rem;
+      color: var(--muted);
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-block-end: 1.25rem;
+    }
+
+    label,
+    legend {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .hint {
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="date"],
+    select {
+      font: inherit;
+      font-size: max(1rem, 1em);
+      min-block-size: 48px;
+      padding: 0.625rem 0.75rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background-color: #ffffff;
+      color: var(--text);
+      box-sizing: border-box;
+      width: 100%;
+    }
+
+    input:user-invalid,
+    select:user-invalid {
+      border-color: var(--error);
+    }
+
+    :is(input, select, button):focus-visible {
+      outline: 3px solid #0b57d0;
+      outline-offset: 2px;
+    }
+
+    fieldset {
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 0.875rem 1rem 1rem;
+      margin-block: 0 1.25rem;
+    }
+
+    .radio-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      margin-block-start: 0.5rem;
+    }
+
+    .radio-option {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-block-size: 44px;
+      cursor: pointer;
+    }
+
+    input[type="radio"] {
+      width: 1.15rem;
+      height: 1.15rem;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .radio-option label {
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-block-start: 0.5rem;
+    }
+
+    button {
+      font: inherit;
+      font-weight: 600;
+      min-block-size: 48px;
+      padding: 0.625rem 1.5rem;
+      border-radius: 8px;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+    }
+
+    button[type="submit"] {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    button[type="submit"]:hover {
+      background-color: var(--accent-hover);
+    }
+
+    button[type="reset"] {
+      background-color: #ffffff;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    button[type="reset"]:hover {
+      background-color: #f8fafc;
+    }
+
+    .status-banner {
+      margin-block-start: 1rem;
+      padding: 0.875rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--success-border);
+      background-color: var(--success-bg);
+      color: #065f46;
+      font-weight: 500;
+    }
+
+    .status-banner[hidden] {
+      display: none;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: start;
+    }
+
+    caption {
+      text-align: start;
+      font-weight: 600;
+      margin-block-end: 0.75rem;
+      color: var(--muted);
+    }
+
+    th,
+    td {
+      padding: 0.75rem 0.875rem;
+      border: 1px solid var(--border-soft);
+    }
+
+    thead th {
+      background-color: #e2e8f0;
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="card" aria-labelledby="form-heading">
+      <h1 id="form-heading">Student Registration Form</h1>
+      <p class="subtitle">Please complete all required fields to register for your course.</p>
+
+      <form id="registration-form" action="#" method="POST" aria-labelledby="form-heading">
+        <div class="form-group">
+          <label for="student-name">Full Name <span aria-hidden="true">*</span></label>
+          <input
+            type="text"
+            id="student-name"
+            name="student_name"
+            autocomplete="name"
+            placeholder="e.g., Piyush Kumar Barnwal"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="student-email">Email Address <span aria-hidden="true">*</span></label>
+          <input
+            type="email"
+            id="student-email"
+            name="student_email"
+            autocomplete="email"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            placeholder="e.g., student@example.com"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="student-phone">Phone Number <span aria-hidden="true">*</span></label>
+          <span id="phone-hint" class="hint">Enter a 10-digit mobile number.</span>
+          <input
+            type="tel"
+            id="student-phone"
+            name="student_phone"
+            inputmode="tel"
+            autocomplete="tel"
+            aria-describedby="phone-hint"
+            pattern="[0-9+\-\s()]{10,15}"
+            placeholder="e.g., 9876543210"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="student-dob">Date of Birth <span aria-hidden="true">*</span></label>
+          <input
+            type="date"
+            id="student-dob"
+            name="student_dob"
+            autocomplete="bday"
+            required
+          >
+        </div>
+
+        <fieldset>
+          <legend>Gender <span aria-hidden="true">*</span></legend>
+          <div class="radio-row">
+            <div class="radio-option">
+              <input type="radio" id="gender-male" name="gender" value="Male" required>
+              <label for="gender-male">Male</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" id="gender-female" name="gender" value="Female">
+              <label for="gender-female">Female</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" id="gender-other" name="gender" value="Other">
+              <label for="gender-other">Other</label>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="form-group">
+          <label for="course">Select Course <span aria-hidden="true">*</span></label>
+          <select id="course" name="course" required>
+            <option value="">-- Choose a course --</option>
+            <option value="B.Tech CSE">B.Tech Computer Science &amp; Engineering</option>
+            <option value="BCA">Bachelor of Computer Applications (BCA)</option>
+            <option value="B.Sc IT">B.Sc. Information Technology</option>
+            <option value="MCA">Master of Computer Applications (MCA)</option>
+          </select>
+        </div>
+
+        <div class="actions">
+          <button type="submit">Submit Registration</button>
+          <button type="reset">Clear Form</button>
+        </div>
+
+        <div id="form-status" class="status-banner" role="status" aria-live="polite" hidden></div>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="table-heading">
+      <h2 id="table-heading">Registered Students</h2>
+      <div class="table-wrapper">
+        <table>
+          <caption>Sample list of enrolled students and their assigned courses</caption>
+          <thead>
+            <tr>
+              <th scope="col">Student Name</th>
+              <th scope="col">Roll Number</th>
+              <th scope="col">Course</th>
+            </tr>
+          </thead>
+          <tbody id="students-table-body">
+            <tr>
+              <td>Piyush Kumar Barnwal</td>
+              <td>00870</td>
+              <td>B.Tech CSE</td>
+            </tr>
+            <tr>
+              <td>Ananya Sharma</td>
+              <td>00871</td>
+              <td>BCA</td>
+            </tr>
+            <tr>
+              <td>Rohan Verma</td>
+              <td>00872</td>
+              <td>B.Sc IT</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById('registration-form');
+    const statusBanner = document.getElementById('form-status');
+    const tableBody = document.getElementById('students-table-body');
+    let nextRollNumber = 873;
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const data = new FormData(form);
+      const name = String(data.get('student_name') ?? '').trim();
+      const course = String(data.get('course') ?? '').trim();
+      const roll = String(nextRollNumber++).padStart(5, '0');
+
+      const row = document.createElement('tr');
+      const nameCell = document.createElement('td');
+      const rollCell = document.createElement('td');
+      const courseCell = document.createElement('td');
+
+      nameCell.textContent = name;
+      rollCell.textContent = roll;
+      courseCell.textContent = course;
+
+      row.append(nameCell, rollCell, courseCell);
+      tableBody.append(row);
+
+      statusBanner.textContent = `Registration submitted for ${name} (${course}) — assigned Roll No. ${roll}.`;
+      statusBanner.hidden = false;
+      form.reset();
+    });
+  </script>
+</body>
+</html>
